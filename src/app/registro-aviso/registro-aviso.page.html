@@ -1,0 +1,61 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Módulo de Difusión - Biblioteca</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card class="form-card">
+    <ion-card-header>
+      <ion-card-title>Promocionar Libro Nuevo</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      
+      <div class="image-upload-section">
+        <div class="image-preview">
+          <img *ngIf="libro.portadaUrl; else noImage" [src]="libro.portadaUrl" alt="Portada del libro">
+          <ng-template #noImage>
+            <div class="placeholder-icon">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+          </ng-template>
+        </div>
+        
+        <ion-button expand="block" fill="outline" color="primary" (click)="cargarPortada()" class="btn-cargar">
+          <ion-icon name="camera-outline" slot="start"></ion-icon>
+          Cargar Portada del Libro
+        </ion-button>
+      </div>
+
+      <ion-list lines="none">
+        
+        <ion-item class="custom-item">
+          <ion-label position="stacked">Título del Libro</ion-label>
+          <ion-input type="text" placeholder="Ej: Las Flores de la Selva" [(ngModel)]="libro.titulo"></ion-input>
+        </ion-item>
+
+        <ion-item class="custom-item">
+          <ion-label position="stacked">Mensaje de Difusión</ion-label>
+          <ion-textarea 
+            placeholder="Escribe el aviso que llegará al correo institucional..." 
+            [(ngModel)]="libro.mensaje"
+            [autoGrow]="true"
+            rows="4">
+          </ion-textarea>
+        </ion-item>
+
+      </ion-list>
+
+      <ion-button expand="block" color="secondary" class="ion-margin-top btn-enviar" (click)="enviarDifusion()">
+        <ion-icon name="paper-plane-outline" slot="start"></ion-icon>
+        ENVIAR AVISO A CONTACTOS
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+  <div class="footer-note">
+    <p>El aviso se enviará automáticamente a la lista de correos vinculada.</p>
+  </div>
+</ion-content>

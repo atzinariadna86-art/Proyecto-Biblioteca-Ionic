@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/bienvenida"></ion-back-button>
+    </ion-buttons>
+    <h1 style="font-family: 'Georgia', serif; font-style: italic; color: white; margin-left: 10px;">Mis Contactos</h1>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card class="form-card">
+    <ion-card-content>
+      <ion-item fill="outline" mode="md">
+        <ion-label position="stacked">Nuevo Correo Institucional</ion-label>
+        <ion-input type="email" [(ngModel)]="nuevoCorreo" placeholder="ejemplo@tese.edu.mx"></ion-input>
+      </ion-item>
+      <ion-button expand="block" color="secondary" (click)="agregarUsuario()" class="ion-margin-top">
+        <ion-icon name="person-add-outline" slot="start"></ion-icon>
+        AGREGAR A LA LISTA
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list lines="full">
+    <ion-list-header>
+      <ion-label color="medium">Usuarios vinculados</ion-label>
+    </ion-list-header>
+    <ion-item *ngFor="let user of listaUsuarios; let i = index">
+      <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+      <ion-label>{{ user }}</ion-label>
+      <ion-button fill="clear" color="danger" slot="end" (click)="eliminar(i)">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

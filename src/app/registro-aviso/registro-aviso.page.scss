@@ -1,0 +1,63 @@
+// Importamos una letra más bonita y redondeada
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+ion-content {
+    font-family: 'Quicksand', sans-serif;
+    --background: #fdfaf6;
+}
+
+.form-card {
+    margin-top: 20px;
+    border-radius: 25px; // Bordes muy redondeados para suavidad
+    box-shadow: 0 10px 25px rgba(255, 179, 167, 0.2); // Sombra con tono melocotón
+    background: #ffffff;
+    border: 1px solid #f9e3df;
+}
+
+ion-card-title {
+    color: #8d7b78; // Gris cálido para la letra
+    font-weight: 600;
+    text-align: center;
+    font-size: 1.4rem;
+    margin-top: 15px;
+}
+
+.image-upload-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+
+    .image-preview {
+        width: 150px;
+        height: 200px;
+        border-radius: 15px;
+        border: 3px solid #fef1ef;
+        overflow: hidden;
+        margin-bottom: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+}
+
+// Estilo para los campos de texto
+ion-item {
+    --background: transparent;
+    --border-color: #f2e1df;
+    margin-bottom: 10px;
+    color: #7a6a68;
+}
+
+// Botones redondeados
+ion-button {
+    --border-radius: 50px;
+    font-weight: 600;
+    margin-top: 20px;
+    height: 50px;
+    letter-spacing: 1px;
+}

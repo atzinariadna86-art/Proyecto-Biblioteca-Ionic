@@ -1,0 +1,50 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/seleccion-novedad"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nueva Actividad</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card class="form-card">
+    <ion-card-header>
+      <ion-card-title style="color: #8d7b78;">Aviso de Actividades</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p style="color: #bcadaa; margin-bottom: 20px;">
+        Registra los eventos que se impartirán en la biblioteca.
+      </p>
+
+      <ion-item fill="outline" mode="md" class="ion-margin-bottom">
+        <ion-label position="stacked">Nombre del Evento</ion-label>
+        <ion-input [(ngModel)]="actividad.nombre" placeholder="Ej: Torneo de Ajedrez o Taller de Pintura"></ion-input>
+      </ion-item>
+
+      <ion-item fill="outline" mode="md" class="ion-margin-bottom">
+        <ion-label position="stacked">Tipo de Actividad</ion-label>
+        <ion-select [(ngModel)]="actividad.tipo" placeholder="Selecciona una opción">
+          <ion-select-option value="⚽ Deportiva">⚽ Deportiva</ion-select-option>
+          <ion-select-option value="🎨 Cultural / Recreativa">🎨 Cultural / Recreativa</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item fill="outline" mode="md">
+        <ion-label position="stacked">Fecha y Hora</ion-label>
+        <ion-datetime-button datetime="datetime"></ion-datetime-button>
+        <ion-modal [keepContentsMounted]="true">
+          <ng-template>
+            <ion-datetime id="datetime" [(ngModel)]="actividad.fecha"></ion-datetime>
+          </ng-template>
+        </ion-modal>
+      </ion-item>
+
+      <ion-button (click)="difundirActividad()" expand="block" color="secondary" class="ion-margin-top" style="--border-radius: 20px;">
+        <ion-icon name="megaphone-outline" slot="start"></ion-icon>
+        DIFUNDIR ACTIVIDAD
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

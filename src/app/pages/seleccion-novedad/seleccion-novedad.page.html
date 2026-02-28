@@ -1,0 +1,27 @@
+<ion-content class="ion-padding">
+  <div class="selection-container">
+    <h1 class="main-title">¿Qué novedad compartiremos?</h1>
+
+    <ion-card class="menu-card" (click)="irA('/registro-aviso')">
+      <div class="icon-box">
+        <ion-icon name="book-outline"></ion-icon>
+      </div>
+      <ion-card-header>
+        <ion-card-title class="card-text">Libro Nuevo</ion-card-title>
+      </ion-card-header>
+    </ion-card>
+
+    <ion-card class="menu-card" (click)="irA('/registro-actividad')">
+      <div class="icon-box">
+        <ion-icon name="megaphone-outline"></ion-icon>
+      </div>
+      <ion-card-header>
+        <ion-card-title class="card-text">Actividad Recreativa</ion-card-title>
+      </ion-card-header>
+    </ion-card>
+  </div> <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" routerLink="/gestion-usuarios">
+      <ion-icon name="people-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
